@@ -1,0 +1,352 @@
+{% extends "base.html" %}
+
+{% block title %}FeedLoop Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<div class="row">
+
+<!-- Sidebar -->
+
+<div class="col-lg-2 sidebar">
+
+<h3 class="text-center text-success mt-3">
+<i class="fa-solid fa-seedling"></i>
+FeedLoop
+</h3>
+
+<hr>
+
+<a href="/admin">
+<i class="fa-solid fa-gauge"></i>
+Dashboard
+</a>
+
+<a href="#restaurants">
+<i class="fa-solid fa-store"></i>
+Restaurants
+</a>
+
+<a href="#ngos">
+<i class="fa-solid fa-hand-holding-heart"></i>
+NGOs
+</a>
+
+<a href="#food">
+<i class="fa-solid fa-bowl-food"></i>
+Food Donations
+</a>
+
+<a href="/reports">
+<i class="fa-solid fa-chart-line"></i>
+Reports
+</a>
+
+<a href="/logout">
+<i class="fa-solid fa-right-from-bracket"></i>
+Logout
+</a>
+
+</div>
+
+<!-- Main -->
+
+<div class="col-lg-10 p-4">
+
+<h2 class="fw-bold mb-4">
+
+Welcome Admin 👋
+
+</h2>
+
+<!-- Statistics -->
+
+<div class="row">
+
+<div class="col-md-3">
+
+<div class="dashboard-card">
+
+<i class="fa-solid fa-store"></i>
+
+<h3>{{ total_restaurants }}</h3>
+
+<p>Restaurants</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="dashboard-card">
+
+<i class="fa-solid fa-hand-holding-heart"></i>
+
+<h3>{{ total_ngos }}</h3>
+
+<p>NGOs</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="dashboard-card">
+
+<i class="fa-solid fa-bowl-food"></i>
+
+<h3>{{ total_food }}</h3>
+
+<p>Food Donations</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="dashboard-card">
+
+<i class="fa-solid fa-check-circle"></i>
+
+<h3>{{ total_claims }}</h3>
+
+<p>Claims</p>
+
+</div>
+
+</div>
+
+</div>
+
+<hr class="my-5">
+
+<!-- Restaurants -->
+
+<h3 id="restaurants" class="text-success">
+
+Restaurants
+
+</h3>
+
+<div class="table-responsive">
+
+<table class="table table-striped">
+
+<thead class="table-success">
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>Username</th>
+
+<th>Contact</th>
+
+<th>Address</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for r in restaurants %}
+
+<tr>
+
+<td>{{ r.id }}</td>
+
+<td>{{ r.name }}</td>
+
+<td>{{ r.username }}</td>
+
+<td>{{ r.contact }}</td>
+
+<td>{{ r.address }}</td>
+
+<td>
+
+<a
+href="/delete_restaurant/{{ r.id }}"
+class="btn btn-danger btn-sm">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+<!-- NGOs -->
+
+<h3 id="ngos" class="text-success mt-5">
+
+NGOs
+
+</h3>
+
+<div class="table-responsive">
+
+<table class="table table-striped">
+
+<thead class="table-success">
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>Username</th>
+
+<th>Contact</th>
+
+<th>Address</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for n in ngos %}
+
+<tr>
+
+<td>{{ n.id }}</td>
+
+<td>{{ n.name }}</td>
+
+<td>{{ n.username }}</td>
+
+<td>{{ n.contact }}</td>
+
+<td>{{ n.address }}</td>
+
+<td>
+
+<a
+href="/delete_ngo/{{ n.id }}"
+class="btn btn-danger btn-sm">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+<!-- Food -->
+
+<h3 id="food" class="text-success mt-5">
+
+Food Donations
+
+</h3>
+
+<div class="table-responsive">
+
+<table class="table table-bordered">
+
+<thead class="table-success">
+
+<tr>
+
+<th>ID</th>
+
+<th>Restaurant</th>
+
+<th>Food</th>
+
+<th>Quantity</th>
+
+<th>Status</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for food in foods %}
+
+<tr>
+
+<td>{{ food.id }}</td>
+
+<td>{{ food.restaurant }}</td>
+
+<td>{{ food.food_name }}</td>
+
+<td>{{ food.quantity }}</td>
+
+<td>
+
+<span class="badge bg-success">
+
+{{ food.status }}
+
+</span>
+
+</td>
+
+<td>
+
+<a
+href="/admin/delete_food/{{ food.id }}"
+class="btn btn-danger btn-sm">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>{% block title %}FeedLoop{% endblock %}</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+<link rel="icon"
+href="{{ url_for('static', filename='images/logo.png') }}">
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm">
+
+<div class="container">
+
+<a class="navbar-brand fw-bold" href="/">
+
+<i class="fa-solid fa-seedling text-success"></i>
+
+FeedLoop
+
+</a>
+
+<button
+class="navbar-toggler"
+data-bs-toggle="collapse"
+data-bs-target="#nav">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div class="collapse navbar-collapse" id="nav">
+
+<ul class="navbar-nav ms-auto align-items-center">
+
+<li class="nav-item">
+<a class="nav-link" href="/">Home</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#about">About</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#features">Features</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#contact">Contact</a>
+</li>
+
+<!-- Restaurant Register -->
+
+<li class="nav-item ms-2">
+
+<a href="/restaurant/register"
+class="btn btn-success">
+
+<i class="fa-solid fa-store"></i>
+
+Restaurant
+
+</a>
+
+</li>
+
+<!-- NGO Register -->
+
+<li class="nav-item ms-2">
+
+<a href="/ngo/register"
+class="btn btn-primary">
+
+<i class="fa-solid fa-hand-holding-heart"></i>
+
+NGO
+
+</a>
+
+</li>
+
+<!-- Login -->
+
+<li class="nav-item ms-2">
+
+<button
+
+class="btn btn-dark"
+
+data-bs-toggle="modal"
+
+data-bs-target="#loginModal">
+
+<i class="fa-solid fa-right-to-bracket"></i>
+
+Login
+
+</button>
+
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</nav>
+
+<!-- ================= FLASH MESSAGES ================= -->
+
+<div class="container mt-5 pt-5">
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+
+{% if messages %}
+
+{% for category, message in messages %}
+
+<div class="alert alert-{{ category }} alert-dismissible fade show">
+
+{{ message }}
+
+<button
+type="button"
+class="btn-close"
+data-bs-dismiss="alert">
+</button>
+
+</div>
+
+{% endfor %}
+
+{% endif %}
+
+{% endwith %}
+
+</div>
+
+<!-- ================= PAGE CONTENT ================= -->
+
+{% block content %}
+{% endblock %}
+
+<!-- ================= LOGIN MODAL ================= -->
+
+<div class="modal fade" id="loginModal">
+
+<div class="modal-dialog modal-dialog-centered">
+
+<div class="modal-content">
+
+<div class="modal-header">
+
+<h4 class="fw-bold">
+
+FeedLoop Login
+
+</h4>
+
+<button
+class="btn-close"
+data-bs-dismiss="modal">
+</button>
+
+</div>
+
+<div class="modal-body">
+
+<form action="/login" method="POST">
+
+<div class="mb-3">
+
+<label class="form-label">
+
+User Type
+
+</label>
+
+<select
+class="form-select"
+name="type"
+required>
+
+<option value="restaurant">
+
+Restaurant
+
+</option>
+
+<option value="ngo">
+
+NGO
+
+</option>
+
+<option value="admin">
+
+Admin
+
+</option>
+
+</select>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">
+
+Username
+
+</label>
+
+<input
+type="text"
+class="form-control"
+name="username"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">
+
+Password
+
+</label>
+
+<input
+type="password"
+class="form-control"
+name="password"
+required>
+
+</div>
+
+<button
+class="btn btn-success w-100">
+
+<i class="fa-solid fa-right-to-bracket"></i>
+
+Login
+
+</button>
+
+<hr>
+
+<div class="text-center">
+
+<p class="mb-2">
+
+Don't have an account?
+
+</p>
+
+<a href="/restaurant/register"
+class="btn btn-success btn-sm me-2">
+
+Restaurant Register
+
+</a>
+
+<a href="/ngo/register"
+class="btn btn-primary btn-sm">
+
+NGO Register
+
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+
+</html>

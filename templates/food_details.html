@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Food Details{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row">
+
+        <div class="col-lg-6">
+
+            {% if food.image %}
+
+            <img src="{{ url_for('static', filename='uploads/' + food.image) }}"
+                 class="img-fluid rounded shadow-lg">
+
+            {% else %}
+
+            <img src="{{ url_for('static', filename='images/background.jpg') }}"
+                 class="img-fluid rounded shadow-lg">
+
+            {% endif %}
+
+        </div>
+
+        <div class="col-lg-6">
+
+            <div class="detail-card">
+
+                <h2 class="text-success fw-bold">
+
+                    {{ food.food_name }}
+
+                </h2>
+
+                <hr>
+
+                <table class="table">
+
+                    <tr>
+                        <th>Restaurant</th>
+                        <td>{{ food.restaurant }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Quantity</th>
+                        <td>{{ food.quantity }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Category</th>
+                        <td>{{ food.category }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Pickup</th>
+                        <td>{{ food.location }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Expiry</th>
+                        <td>{{ food.expiry }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Status</th>
+                        <td>
+
+                            <span class="badge bg-success">
+
+                                {{ food.status }}
+
+                            </span>
+
+                        </td>
+                    </tr>
+
+                </table>
+
+                <h5>Description</h5>
+
+                <p>
+
+                    {{ food.description }}
+
+                </p>
+
+                <div class="d-grid mt-4">
+
+                    <a href="/claim_food/{{ food.id }}"
+                       class="btn btn-success btn-lg">
+
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+
+                        Claim Food
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

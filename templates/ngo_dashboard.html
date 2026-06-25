@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block title %}NGO Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold text-success">
+                Welcome, {{ name }}
+            </h2>
+
+            <p class="text-muted">
+                Browse available food donations
+            </p>
+
+        </div>
+
+        <div>
+
+            <a href="/claim_history" class="btn btn-success">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                Claim History
+            </a>
+
+        </div>
+
+    </div>
+
+    <form action="/search" method="GET">
+
+        <div class="input-group mb-5">
+
+            <input
+            type="text"
+            class="form-control"
+            placeholder="Search food, category or location..."
+            name="q">
+
+            <button class="btn btn-success">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+            </button>
+
+        </div>
+
+    </form>
+
+    <div class="row">
+
+        {% for food in foods %}
+
+        <div class="col-lg-4 mb-4">
+
+            <div class="food-card">
+
+                {% if food.image %}
+
+                <img
+                src="{{ url_for('static', filename='uploads/' + food.image) }}"
+                class="food-img">
+
+                {% else %}
+
+                <img
+                src="{{ url_for('static', filename='images/background.jpg') }}"
+                class="food-img">
+
+                {% endif %}
+
+                <div class="food-body">
+
+                    <h4>{{ food.food_name }}</h4>
+
+                    <p>
+
+                        <b>Restaurant:</b>
+
+                        {{ food.restaurant }}
+
+                    </p>
+
+                    <p>
+
+                        <b>Quantity:</b>
+
+                        {{ food.quantity }}
+
+                    </p>
+
+                    <p>
+
+                        <b>Category:</b>
+
+                        {{ food.category }}
+
+                    </p>
+
+                    <p>
+
+                        <b>Pickup:</b>
+
+                        {{ food.location }}
+
+                    </p>
+
+                    <p>
+
+                        <b>Expiry:</b>
+
+                        {{ food.expiry }}
+
+                    </p>
+
+                    <div class="d-grid gap-2 mt-3">
+
+                        <a
+                        href="/food/{{ food.id }}"
+                        class="btn btn-outline-success">
+
+                            View Details
+
+                        </a>
+
+                        <a
+                        href="/claim_food/{{ food.id }}"
+                        class="btn btn-success">
+
+                            Claim Food
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

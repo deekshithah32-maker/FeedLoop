@@ -1,0 +1,289 @@
+{% extends "base.html" %}
+
+{% block title %}Restaurant Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<div class="row">
+
+<!-- Sidebar -->
+
+<div class="col-lg-2 sidebar">
+
+<div class="logo text-center">
+
+<h3 class="text-success fw-bold">
+
+<i class="fa-solid fa-seedling"></i>
+
+FeedLoop
+
+</h3>
+
+</div>
+
+<hr>
+
+<a href="/restaurant">
+
+<i class="fa-solid fa-house"></i>
+
+Dashboard
+
+</a>
+
+<a href="/add_food">
+
+<i class="fa-solid fa-plus"></i>
+
+Donate Food
+
+</a>
+
+<a href="/my_donations">
+
+<i class="fa-solid fa-box"></i>
+
+My Donations
+
+</a>
+
+<a href="/logout">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Logout
+
+</a>
+
+</div>
+
+<!-- Main -->
+
+<div class="col-lg-10">
+
+<div class="dashboard-header">
+
+<h2>
+
+Welcome,
+
+{{ name }}
+
+👋
+
+</h2>
+
+<p>
+
+Manage your food donations easily.
+
+</p>
+
+</div>
+
+<div class="row mt-4">
+
+<div class="col-md-4">
+
+<div class="dashboard-card">
+
+<i class="fa-solid fa-bowl-food"></i>
+
+<h3>
+
+{{ foods|length }}
+
+</h3>
+
+<p>
+
+Total Donations
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="dashboard-card">
+
+<i class="fa-solid fa-clock"></i>
+
+<h3>
+
+Pending
+
+</h3>
+
+<p>
+
+Available Food
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="dashboard-card">
+
+<i class="fa-solid fa-heart"></i>
+
+<h3>
+
+Claimed
+
+</h3>
+
+<p>
+
+Completed
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="d-flex justify-content-between mt-5">
+
+<h3>
+
+Recent Donations
+
+</h3>
+
+<a href="/add_food"
+
+class="btn btn-success">
+
+<i class="fa-solid fa-plus"></i>
+
+Donate Food
+
+</a>
+
+</div>
+
+<div class="row mt-4">
+
+{% for food in foods %}
+
+<div class="col-lg-4 mb-4">
+
+<div class="food-card">
+
+{% if food.image %}
+
+<img
+
+src="{{ url_for('static',
+filename='uploads/' + food.image) }}"
+
+class="food-img">
+
+{% else %}
+
+<img
+
+src="{{ url_for('static',
+filename='images/background.jpg') }}"
+
+class="food-img">
+
+{% endif %}
+
+<div class="food-body">
+
+<h4>
+
+{{ food.food_name }}
+
+</h4>
+
+<p>
+
+<b>Quantity:</b>
+
+{{ food.quantity }}
+
+</p>
+
+<p>
+
+<b>Category:</b>
+
+{{ food.category }}
+
+</p>
+
+<p>
+
+<b>Expiry:</b>
+
+{{ food.expiry }}
+
+</p>
+
+<p>
+
+<b>Status:</b>
+
+<span class="badge bg-success">
+
+{{ food.status }}
+
+</span>
+
+</p>
+
+<div class="d-flex justify-content-between">
+
+<a
+
+href="/edit_food/{{ food.id }}"
+
+class="btn btn-warning">
+
+Edit
+
+</a>
+
+<a
+
+href="/delete_food/{{ food.id }}"
+
+class="btn btn-danger">
+
+Delete
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

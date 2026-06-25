@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+
+{% block title %}Reports - FeedLoop{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 pt-5">
+
+    <div class="text-center mb-5">
+
+        <h1 class="fw-bold text-success">
+
+            <i class="fa-solid fa-chart-column"></i>
+
+            Donation Reports
+
+        </h1>
+
+        <p class="text-muted">
+
+            Food donations made by each restaurant.
+
+        </p>
+
+    </div>
+
+    {% if report %}
+
+    <div class="card shadow-lg border-0 rounded-4">
+
+        <div class="card-header bg-success text-white">
+
+            <h4 class="mb-0">
+
+                Restaurant Donation Summary
+
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-hover table-bordered align-middle">
+
+                <thead class="table-success">
+
+                    <tr>
+
+                        <th>#</th>
+
+                        <th>Restaurant</th>
+
+                        <th>Total Donations</th>
+
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for row in report %}
+
+                    <tr>
+
+                        <td>
+
+                            {{ loop.index }}
+
+                        </td>
+
+                        <td>
+
+                            <i class="fa-solid fa-store text-success"></i>
+
+                            {{ row.restaurant }}
+
+                        </td>
+
+                        <td>
+
+                            <span class="badge bg-primary">
+
+                                {{ row.total }}
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            {% if row.total >= 10 %}
+
+                            <span class="badge bg-success">
+
+                                Excellent
+
+                            </span>
+
+                            {% elif row.total >= 5 %}
+
+                            <span class="badge bg-warning text-dark">
+
+                                Good
+
+                            </span>
+
+                            {% else %}
+
+                            <span class="badge bg-secondary">
+
+                                Active
+
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="alert alert-info text-center p-5">
+
+        <h4>
+
+            <i class="fa-solid fa-circle-info"></i>
+
+            No Report Data Available
+
+        </h4>
+
+        <p>
+
+            There are no food donations to generate reports.
+
+        </p>
+
+    </div>
+
+    {% endif %}
+
+    <div class="row mt-5">
+
+        <div class="col-md-4">
+
+            <div class="card shadow text-center">
+
+                <div class="card-body">
+
+                    <i class="fa-solid fa-store fa-3x text-success mb-3"></i>
+
+                    <h4>
+
+                        {{ report|length }}
+
+                    </h4>
+
+                    <p>
+
+                        Active Restaurants
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card shadow text-center">
+
+                <div class="card-body">
+
+                    <i class="fa-solid fa-chart-line fa-3x text-primary mb-3"></i>
+
+                    <h4>
+
+                        FeedLoop
+
+                    </h4>
+
+                    <p>
+
+                        Donation Analytics
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card shadow text-center">
+
+                <div class="card-body">
+
+                    <i class="fa-solid fa-hand-holding-heart fa-3x text-danger mb-3"></i>
+
+                    <h4>
+
+                        NGOs
+
+                    </h4>
+
+                    <p>
+
+                        Community Impact
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

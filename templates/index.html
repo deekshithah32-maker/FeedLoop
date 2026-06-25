@@ -1,0 +1,387 @@
+{% extends "base.html" %}
+
+{% block title %}FeedLoop | Home{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+
+    <div class="overlay"></div>
+
+    <div class="container hero-content">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-6">
+
+                <span class="badge bg-success mb-3">
+                    🌱 FeedLoop
+                </span>
+
+                <h1 class="display-3 fw-bold">
+
+                    Share Food,
+
+                    <span class="text-success">
+                        Share Hope
+                    </span>
+
+                </h1>
+
+                <p class="lead mt-4">
+
+                    Connecting Restaurants, Caterers and NGOs
+                    to reduce food waste and fight hunger.
+
+                </p>
+
+                <div class="mt-4">
+
+                    <a href="/restaurant/register"
+                       class="btn btn-success btn-lg me-3">
+
+                        Donate Food
+
+                    </a>
+
+                    <a href="/ngo/register"
+                       class="btn btn-outline-light btn-lg">
+
+                        Join NGO
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- COUNTERS -->
+
+<section class="counter py-5">
+
+<div class="container">
+
+<div class="row text-center">
+
+<div class="col-md-3">
+
+<h2 class="text-success fw-bold">10,000+</h2>
+
+<p>Meals Shared</p>
+
+</div>
+
+<div class="col-md-3">
+
+<h2 class="text-success fw-bold">350+</h2>
+
+<p>Restaurants</p>
+
+</div>
+
+<div class="col-md-3">
+
+<h2 class="text-success fw-bold">120+</h2>
+
+<p>NGOs</p>
+
+</div>
+
+<div class="col-md-3">
+
+<h2 class="text-success fw-bold">25+</h2>
+
+<p>Cities</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about" class="py-5 bg-light">
+
+<div class="container">
+
+<div class="row align-items-center">
+
+<div class="col-lg-6">
+
+<img src="{{ url_for('static',
+filename='images/about.jpg') }}"
+class="img-fluid rounded shadow">
+
+</div>
+
+<div class="col-lg-6">
+
+<h2 class="fw-bold">
+
+About FeedLoop
+
+</h2>
+
+<p>
+
+FeedLoop is a smart food redistribution platform
+connecting restaurants, bakeries, caterers and NGOs.
+
+Instead of wasting surplus food,
+it reaches people who need it most.
+
+</p>
+
+<ul class="list-group list-group-flush">
+
+<li class="list-group-item">
+✔ Reduce Food Waste
+</li>
+
+<li class="list-group-item">
+✔ Feed Communities
+</li>
+
+<li class="list-group-item">
+✔ Real-time Food Tracking
+</li>
+
+<li class="list-group-item">
+✔ Safe & Quick Pickup
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section id="features" class="py-5">
+
+<div class="container">
+
+<h2 class="text-center fw-bold mb-5">
+
+Why Choose FeedLoop?
+
+</h2>
+
+<div class="row">
+
+<div class="col-md-4">
+
+<div class="feature-card">
+
+<i class="fa-solid fa-leaf fa-3x text-success mb-3"></i>
+
+<h4>
+
+Eco Friendly
+
+</h4>
+
+<p>
+
+Reduce food waste while protecting the environment.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="feature-card">
+
+<i class="fa-solid fa-hand-holding-heart fa-3x text-success mb-3"></i>
+
+<h4>
+
+Help People
+
+</h4>
+
+<p>
+
+Support NGOs and families with surplus food.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="feature-card">
+
+<i class="fa-solid fa-truck fa-3x text-success mb-3"></i>
+
+<h4>
+
+Fast Pickup
+
+</h4>
+
+<p>
+
+Quick coordination between donors and NGOs.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- HOW IT WORKS -->
+
+<section class="bg-light py-5">
+
+<div class="container">
+
+<h2 class="text-center fw-bold mb-5">
+
+How It Works
+
+</h2>
+
+<div class="row text-center">
+
+<div class="col-md-3">
+
+<i class="fa-solid fa-store fa-3x text-success"></i>
+
+<h5 class="mt-3">
+
+Restaurant
+
+</h5>
+
+</div>
+
+<div class="col-md-3">
+
+<i class="fa-solid fa-utensils fa-3x text-success"></i>
+
+<h5 class="mt-3">
+
+Upload Food
+
+</h5>
+
+</div>
+
+<div class="col-md-3">
+
+<i class="fa-solid fa-handshake fa-3x text-success"></i>
+
+<h5 class="mt-3">
+
+NGO Claims
+
+</h5>
+
+</div>
+
+<div class="col-md-3">
+
+<i class="fa-solid fa-heart fa-3x text-success"></i>
+
+<h5 class="mt-3">
+
+People Get Food
+
+</h5>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact" class="py-5">
+
+<div class="container">
+
+<h2 class="text-center fw-bold">
+
+Contact Us
+
+</h2>
+
+<div class="row mt-5">
+
+<div class="col-lg-6">
+
+<input class="form-control mb-3"
+placeholder="Name">
+
+<input class="form-control mb-3"
+placeholder="Email">
+
+<textarea class="form-control"
+rows="5"
+placeholder="Message"></textarea>
+
+<button class="btn btn-success mt-3">
+
+Send Message
+
+</button>
+
+</div>
+
+<div class="col-lg-6">
+
+<img src="{{ url_for('static',
+filename='images/contact.jpg') }}"
+class="img-fluid rounded shadow">
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="bg-dark text-white text-center p-4">
+
+<p>
+
+© 2026 FeedLoop | Food Redistribution Platform
+
+</p>
+
+</footer>
+
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Claim History{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+<h2 class="fw-bold text-success mb-4">
+
+Claim History
+
+</h2>
+
+<div class="table-responsive">
+
+<table class="table table-bordered table-hover">
+
+<thead class="table-success">
+
+<tr>
+
+<th>Food</th>
+<th>Restaurant</th>
+<th>Quantity</th>
+<th>Pickup</th>
+<th>Expiry</th>
+<th>Status</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for claim in claims %}
+
+<tr>
+
+<td>{{ claim.food_name }}</td>
+
+<td>{{ claim.restaurant }}</td>
+
+<td>{{ claim.quantity }}</td>
+
+<td>{{ claim.location }}</td>
+
+<td>{{ claim.expiry }}</td>
+
+<td>
+
+<span class="badge bg-success">
+
+{{ claim.status }}
+
+</span>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+{% endblock %}

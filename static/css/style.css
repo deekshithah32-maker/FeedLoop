@@ -1,0 +1,897 @@
+/* ===============================
+   GOOGLE FONT
+==================================*/
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f7f9fc;
+    color:#333;
+    overflow-x:hidden;
+}
+
+/* ===============================
+NAVBAR
+==================================*/
+
+.navbar{
+    background:rgba(0,0,0,.45);
+    backdrop-filter:blur(12px);
+    transition:.4s;
+    padding:15px 0;
+}
+
+.navbar-brand{
+    font-size:28px;
+    font-weight:700;
+}
+
+.nav-link{
+    color:white!important;
+    margin-left:18px;
+    font-weight:500;
+}
+
+.nav-link:hover{
+    color:#28a745!important;
+}
+
+.btn-success{
+    border-radius:40px;
+    padding:10px 25px;
+}
+
+.btn-outline-light{
+    border-radius:40px;
+    padding:10px 25px;
+}
+
+/* ===============================
+HERO
+==================================*/
+
+.hero{
+
+    height:100vh;
+
+    background:url("../images/hero.jpg");
+
+    background-size:cover;
+
+    background-position:center;
+
+    position:relative;
+
+    display:flex;
+
+    align-items:center;
+
+}
+
+.overlay{
+
+    position:absolute;
+
+    width:100%;
+
+    height:100%;
+
+    background:rgba(0,0,0,.55);
+
+}
+
+.hero-content{
+
+    position:relative;
+
+    z-index:5;
+
+    color:white;
+
+}
+
+.hero h1{
+
+    font-size:70px;
+
+    font-weight:800;
+
+    line-height:1.2;
+
+}
+
+.hero p{
+
+    font-size:22px;
+
+    margin-top:20px;
+
+    max-width:550px;
+
+}
+
+.hero .btn{
+
+    margin-top:20px;
+
+    margin-right:15px;
+
+}
+
+/* ===============================
+COUNTER
+==================================*/
+
+.counter{
+
+    background:white;
+
+    margin-top:-60px;
+
+    position:relative;
+
+    z-index:10;
+
+    border-radius:20px;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.1);
+
+}
+
+.counter h2{
+
+    font-size:45px;
+
+    font-weight:700;
+
+}
+
+.counter p{
+
+    color:#666;
+
+}
+
+/* ===============================
+ABOUT
+==================================*/
+
+#about img{
+
+    border-radius:20px;
+
+}
+
+#about h2{
+
+    font-size:40px;
+
+    margin-bottom:20px;
+
+}
+
+#about p{
+
+    line-height:1.9;
+
+    color:#666;
+
+}
+
+.list-group-item{
+
+    border:none;
+
+    padding:12px 0;
+
+    font-weight:500;
+
+}
+
+/* ===============================
+FEATURES
+==================================*/
+
+.feature-card{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:40px;
+
+    text-align:center;
+
+    transition:.4s;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+}
+
+.feature-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 20px 40px rgba(0,0,0,.15);
+
+}
+
+.feature-card h4{
+
+    margin:15px 0;
+
+    font-weight:700;
+
+}
+
+.feature-card p{
+
+    color:#666;
+
+}
+
+/* ===============================
+HOW IT WORKS
+==================================*/
+
+.bg-light i{
+
+    background:#28a745;
+
+    color:white;
+
+    width:90px;
+
+    height:90px;
+
+    line-height:90px;
+
+    border-radius:50%;
+
+}
+
+/* ==========================================
+   HOW IT WORKS
+========================================== */
+
+.step-card{
+    background:#fff;
+    border-radius:20px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+    transition:.4s;
+}
+
+.step-card:hover{
+    transform:translateY(-10px);
+}
+
+.step-card i{
+    width:90px;
+    height:90px;
+    line-height:90px;
+    border-radius:50%;
+    background:#28a745;
+    color:white;
+    font-size:35px;
+    margin-bottom:20px;
+}
+
+/* ==========================================
+   TESTIMONIAL
+========================================== */
+
+.testimonial{
+    background:#f8f9fa;
+}
+
+.testimonial-card{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:30px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+.testimonial-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.testimonial-card img{
+
+    width:80px;
+
+    height:80px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    margin-bottom:20px;
+
+}
+
+.testimonial-card h5{
+
+    font-weight:700;
+
+}
+
+.testimonial-card p{
+
+    color:#666;
+
+}
+
+.stars{
+
+    color:#ffc107;
+
+}
+
+/* ==========================================
+   CONTACT
+========================================== */
+
+#contact{
+
+    background:white;
+
+}
+
+#contact h2{
+
+    font-size:45px;
+
+    font-weight:700;
+
+    margin-bottom:40px;
+
+}
+
+#contact .form-control{
+
+    border-radius:12px;
+
+    padding:15px;
+
+    border:1px solid #ddd;
+
+}
+
+#contact textarea{
+
+    resize:none;
+
+}
+
+#contact button{
+
+    padding:12px 35px;
+
+    border-radius:50px;
+
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer{
+
+    background:#111;
+
+    color:white;
+
+    padding:50px 0;
+
+}
+
+footer h5{
+
+    font-weight:700;
+
+}
+
+footer a{
+
+    color:white;
+
+    text-decoration:none;
+
+}
+
+footer a:hover{
+
+    color:#28a745;
+
+}
+
+footer hr{
+
+    background:#444;
+
+}
+
+.social-icons i{
+
+    width:45px;
+
+    height:45px;
+
+    line-height:45px;
+
+    border-radius:50%;
+
+    background:#28a745;
+
+    text-align:center;
+
+    margin-right:10px;
+
+    transition:.3s;
+
+}
+
+.social-icons i:hover{
+
+    transform:scale(1.1);
+
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.btn{
+
+    transition:.3s;
+
+}
+
+.btn:hover{
+
+    transform:translateY(-3px);
+
+}
+
+/* ==========================================
+   ANIMATION
+========================================== */
+
+.feature-card,
+.step-card,
+.testimonial-card{
+
+    animation:fadeUp .8s ease;
+
+}
+
+@keyframes fadeUp{
+
+from{
+
+opacity:0;
+
+transform:translateY(40px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+
+::-webkit-scrollbar{
+
+width:10px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:#28a745;
+
+border-radius:20px;
+
+}
+
+::-webkit-scrollbar-track{
+
+background:#eee;
+
+}
+
+/* =========================
+RESTAURANT DASHBOARD
+========================= */
+
+.sidebar{
+
+background:#1f2937;
+
+min-height:100vh;
+
+padding:30px;
+
+}
+
+.sidebar a{
+
+display:block;
+
+padding:15px;
+
+margin-bottom:15px;
+
+color:white;
+
+text-decoration:none;
+
+border-radius:10px;
+
+transition:.3s;
+
+}
+
+.sidebar a:hover{
+
+background:#28a745;
+
+}
+
+.dashboard-header{
+
+background:white;
+
+padding:30px;
+
+border-radius:20px;
+
+margin-top:30px;
+
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+}
+
+.dashboard-card{
+
+background:white;
+
+padding:30px;
+
+border-radius:20px;
+
+text-align:center;
+
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+transition:.4s;
+
+}
+
+.dashboard-card:hover{
+
+transform:translateY(-8px);
+
+}
+
+.dashboard-card i{
+
+font-size:45px;
+
+color:#28a745;
+
+margin-bottom:20px;
+
+}
+
+.food-card{
+
+background:white;
+
+border-radius:20px;
+
+overflow:hidden;
+
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+transition:.3s;
+
+}
+
+.food-card:hover{
+
+transform:translateY(-8px);
+
+}
+
+.food-img{
+
+width:100%;
+
+height:220px;
+
+object-fit:cover;
+
+}
+
+.food-body{
+
+padding:20px;
+
+}
+/* ===============================
+DONATE FOOD FORM
+=============================== */
+
+.form-card{
+
+background:white;
+
+padding:40px;
+
+border-radius:25px;
+
+box-shadow:0 15px 40px rgba(0,0,0,.08);
+
+}
+
+.form-control,
+.form-select{
+
+border-radius:12px;
+
+padding:14px;
+
+}
+
+.form-control:focus,
+.form-select:focus{
+
+border-color:#28a745;
+
+box-shadow:0 0 10px rgba(40,167,69,.3);
+
+}
+
+label{
+
+font-weight:600;
+
+margin-bottom:8px;
+
+}
+
+.form-card button{
+
+padding:12px 45px;
+
+border-radius:40px;
+
+font-size:18px;
+
+}
+/* ==============================
+NGO DASHBOARD
+============================== */
+
+.food-card{
+
+background:white;
+
+border-radius:20px;
+
+overflow:hidden;
+
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+transition:.3s;
+
+height:100%;
+
+}
+
+.food-card:hover{
+
+transform:translateY(-8px);
+
+}
+
+.food-img{
+
+width:100%;
+
+height:220px;
+
+object-fit:cover;
+
+}
+
+.food-body{
+
+padding:20px;
+
+}
+
+.food-body h4{
+
+font-weight:700;
+
+margin-bottom:15px;
+
+}
+
+.food-body p{
+
+color:#555;
+
+margin-bottom:8px;
+
+}
+
+.input-group{
+
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+border-radius:12px;
+
+overflow:hidden;
+
+}
+/* ==============================
+FOOD DETAILS
+============================== */
+
+.detail-card{
+
+background:white;
+
+padding:35px;
+
+border-radius:20px;
+
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+}
+
+.detail-card table{
+
+margin-top:20px;
+
+}
+
+.detail-card th{
+
+width:160px;
+
+}
+
+.detail-card h5{
+
+margin-top:20px;
+
+font-weight:700;
+
+}
+
+.detail-card p{
+
+color:#555;
+
+line-height:1.8;
+
+}
+/* ==========================
+ADMIN DASHBOARD
+========================== */
+
+.sidebar{
+
+background:#1f2937;
+
+min-height:100vh;
+
+padding:30px;
+
+}
+
+.sidebar a{
+
+display:block;
+
+padding:14px;
+
+margin-bottom:12px;
+
+color:white;
+
+text-decoration:none;
+
+border-radius:10px;
+
+transition:.3s;
+
+}
+
+.sidebar a:hover{
+
+background:#28a745;
+
+}
+
+.dashboard-card{
+
+background:white;
+
+padding:30px;
+
+text-align:center;
+
+border-radius:20px;
+
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+transition:.3s;
+
+}
+
+.dashboard-card:hover{
+
+transform:translateY(-8px);
+
+}
+
+.dashboard-card i{
+
+font-size:45px;
+
+color:#28a745;
+
+margin-bottom:15px;
+
+}
+
+.dashboard-card h3{
+
+font-weight:700;
+
+}
+
+table{
+
+background:white;
+
+border-radius:15px;
+
+overflow:hidden;
+
+}
